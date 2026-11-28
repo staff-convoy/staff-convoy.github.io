@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="v47.18">
+<meta name="app-version" content="v47.19">
 <meta name="theme-color" content="#0B1F3F">
 <title>Critical Staff</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
@@ -1463,7 +1463,7 @@ function iscrLibs(){ return iscrLib || (iscrLib = ['convoy/exceljs.min.js', 'con
   const sc = document.createElement('script'); sc.src = src; sc.onload = ok; sc.onerror = () => { iscrLib = null; no(new Error('The Excel tools did not load.')); }; document.head.appendChild(sc); })), Promise.resolve())); }
 
 let cvLibs = null;
-function cvLoadLibs(){ return cvLibs || (cvLibs = ['convoy/docx.umd.js', 'convoy/jspdf.umd.min.js', 'convoy/gen.js'].reduce((p, src) => p.then(() => new Promise((ok, no) => {
+function cvLoadLibs(){ return cvLibs || (cvLibs = ['convoy/docx.umd.js', 'convoy/jspdf.umd.min.js', 'convoy/gen.js?v=47.19'].reduce((p, src) => p.then(() => new Promise((ok, no) => {
   const sc = document.createElement('script'); sc.src = src; sc.onload = ok; sc.onerror = () => { cvLibs = null; no(new Error('The Word/PDF tools did not load. Check that the convoy folder was uploaded with the site.')); }; document.head.appendChild(sc); })), Promise.resolve())); }
 async function cvCardImage(key){ let src = S.cvCards[key];
   if (!src) { const d = await db.collection('convoyCards').doc(key).get(); src = d.exists ? d.data().img : ''; }
