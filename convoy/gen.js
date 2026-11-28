@@ -3,7 +3,8 @@
 (function (root) {
   "use strict";
   var MM_PX = 96 / 25.4;
-  var BLUE = "1F4E79", BLUE_RGB = [31, 78, 121], ICE = "BDD7EE";
+  var BLUE = "1F4E79", BLUE_RGB = [31, 78, 121], ICE = "BDD7EE", GOLD = "FFE699";
+  var GH_H = 7;                             // height of the vehicle plate band above each group
   var COL_W = 87, GAP = 6, DET_W = 29, HEAD_H = 7.5, BODY_H = 34.8, ROW_GAP = 3;
   var PIC_W = COL_W - DET_W;               // 58 mm
   var CARD_MAX_W = PIC_W - 3, CARD_MAX_H = BODY_H - 2;
@@ -27,6 +28,26 @@
     return (info.vehicles || []).map(function (v) {
       return v.plate + " / " + v.count + " Staff" + (v.driver ? " (Driver: " + v.driver + ")" : "");
     });
+  }
+  // Staff grouped by vehicle plate, in the order of the vehicles list; the driver comes first in each car,
+  // then the others by number. Staff without a car come last.
+  function plateGroups(info, staff) {
+    var lc = function (x) { return String(x || "").trim().toLowerCase(); };
+    var order = (info.vehicles || []).map(function (v) { return v.plate; });
+    staff.forEach(function (s) { if (s.plate && order.map(lc).indexOf(lc(s.plate)) < 0) order.push(s.plate); });
+    var groups = order.map(function (pl) {
+      var v = (info.vehicles || []).filter(function (x) { return lc(x.plate) === lc(pl); })[0] || {};
+      var ppl = staff.filter(function (s) { return lc(s.plate) === lc(pl); });
+      var drv = lc(v.driver);
+      ppl.sort(function (a, b) { return (lc(b.name) === drv && !!drv) - (lc(a.name) === drv && !!drv) || (a.no || 0) - (b.no || 0); });
+      return { plate: pl, driver: v.driver || "", staff: ppl };
+    }).filter(function (g) { return g.staff.length; });
+    var rest = staff.filter(function (s) { return !s.plate || !String(s.plate).trim(); });
+    if (rest.length) groups.push({ plate: "", driver: "", staff: rest });
+    return groups;
+  }
+  function groupTitle(g) {
+    return (g.plate || "No vehicle yet") + "   \u00b7   " + g.staff.length + " Staff" + (g.driver ? "   \u00b7   Driver: " + g.driver : "");
   }
   function displayDate(iso) {
     return iso ? iso.split("-").reverse().join("/") : "";
@@ -105,8 +126,19 @@
 
     // grid: two staff boxes per row, inside a borderless outer table
     var rows = [];
-    for (var i = 0; i < staff.length; i += 2) {
-      var cells = [staff[i], staff[i + 1]].map(function (s, k) {
+    plateGroups(info, staff).forEach(function (g) {
+      rows.push(new D.TableRow({ cantSplit: true, height: { value: tw(GH_H + 1.5), rule: D.HeightRule.EXACT }, children: [new D.TableCell({
+        columnSpan: 2, verticalAlign: D.VerticalAlign.CENTER,
+        borders: { top: none, bottom: none, left: none, right: none },
+        margins: { left: 0, right: 0, top: 0, bottom: 0 },
+        children: [new D.Paragraph({ keepNext: true, spacing: { before: 0, after: 0 },
+          shading: { type: D.ShadingType.CLEAR, color: "auto", fill: GOLD },
+          border: { left: { style: D.BorderStyle.SINGLE, size: 24, color: BLUE, space: 4 } },
+          children: [run("VEHICLE  ", { size: 8, bold: true, color: BLUE }), run(groupTitle(g), { size: 10.5, bold: true, color: "1A1A1A" })] })]
+      })] }));
+      var gs = g.staff;
+    for (var i = 0; i < gs.length; i += 2) {
+      var cells = [gs[i], gs[i + 1]].map(function (s, k) {
         return new D.TableCell({
           width: { size: tw(COL_W + GAP / 2), type: D.WidthType.DXA },
           margins: { left: k === 0 ? 0 : tw(GAP / 2), right: k === 0 ? tw(GAP / 2) : 0, top: 0, bottom: 0 },
@@ -116,6 +148,7 @@
       });
       rows.push(new D.TableRow({ cantSplit: true, height: { value: tw(HEAD_H + BODY_H + ROW_GAP), rule: D.HeightRule.EXACT }, children: cells }));
     }
+    });
     var grid = new D.Table({
       width: { size: tw(2 * COL_W + GAP), type: D.WidthType.DXA },
       columnWidths: [tw(COL_W + GAP / 2), tw(COL_W + GAP / 2)],
@@ -204,10 +237,22 @@
       });
       y = 46.5 + lines.length * 4.2 - 1;
     }
-    for (var i = 0; i < staff.length; i += 2) {
+    plateGroups(info, staff).forEach(function (g) {
+      var gs = g.staff;
+      // the plate band never sits alone at the bottom of a page
+      if (y + GH_H + 1.5 + HEAD_H + BODY_H > BOTTOM) { pdf.addPage(); chrome(); y = 18; }
+      pdf.setFillColor(255, 230, 153); pdf.rect(LEFT, y, 2 * COL_W + GAP, GH_H, "F");
+      pdf.setFillColor(31, 78, 121); pdf.rect(LEFT, y, 1.6, GH_H, "F");
+      pdf.setFont("helvetica", "bold"); pdf.setFontSize(7.5); pdf.setTextColor(31, 78, 121);
+      pdf.text("VEHICLE", LEFT + 4, y + 4.8);
+      var gx = LEFT + 4 + pdf.getTextWidth("VEHICLE") + 3;
+      pdf.setFontSize(10.5); pdf.setTextColor(26, 26, 26);
+      pdf.text(groupTitle(g), gx, y + 4.9);
+      y += GH_H + 1.5;
+    for (var i = 0; i < gs.length; i += 2) {
       if (y + HEAD_H + BODY_H > BOTTOM) { pdf.addPage(); chrome(); y = 18; }
       for (var k = 0; k < 2; k++) {
-        var s = staff[i + k];
+        var s = gs[i + k];
         if (!s) continue;
         var x = LEFT + k * (COL_W + GAP);
         pdf.setFillColor(31, 78, 121); pdf.rect(x, y, COL_W, HEAD_H, "F");
@@ -240,6 +285,8 @@
       }
       y += PITCH;
     }
+      y += 1.5;
+    });
     var n = pdf.getNumberOfPages();
     for (var p = 1; p <= n; p++) {
       pdf.setPage(p);
@@ -250,6 +297,6 @@
     return pdf;
   }
 
-  var api = { buildDocx: buildDocx, buildPdf: buildPdf, fileBase: fileBase, displayDate: displayDate, ROUTES: ROUTES };
+  var api = { buildDocx: buildDocx, buildPdf: buildPdf, plateGroups: plateGroups, fileBase: fileBase, displayDate: displayDate, ROUTES: ROUTES };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.ConvoyGen = api;
 })(typeof window !== "undefined" ? window : this);
