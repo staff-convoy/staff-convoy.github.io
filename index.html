@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="v47.20">
+<meta name="app-version" content="v48">
 <meta name="theme-color" content="#0B1F3F">
 <title>Critical Staff</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
@@ -299,6 +299,41 @@ body.full .wrap{max-width:1680px;padding-inline:20px}
 .idtag.soon{animation:none;background:var(--accent);color:var(--accent-ink)}
 .stme .card.idexp{border-color:#c62828;border-width:2px}
 @media (prefers-reduced-motion:reduce){.idalert,.idtag{animation:none}.led.exp,.led.none{animation:none}}
+/* staff: upload a new ID card picture with a guide frame */
+.idup{width:100%}
+.idalert .btn{align-self:flex-start;margin-top:6px;background:#fff;color:#c62828;border-color:#fff}
+.idalert.soon .btn{color:var(--accent-ink)}
+.idsent{background:#1b5e20;color:#fff;border-radius:14px;padding:12px 16px;margin-bottom:16px;display:flex;flex-direction:column;gap:4px}
+@media (max-width:820px){.stme .idup{min-height:30px;padding:4px 6px;font-size:11px}}
+#idcap{position:fixed;inset:0;z-index:80;background:#050b16;color:#fff;display:flex;flex-direction:column;overflow:auto;user-select:none;-webkit-user-select:none}
+#idcap .ichead{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px}
+#idcap .ichead h2{margin:0;font-size:18px;flex:1}
+#idcap .icstage{position:relative;flex:1;min-height:260px;overflow:hidden;background:#000;touch-action:none;cursor:grab}
+#idcap .icstage video,#idcap .icstage>img{position:absolute;left:50%;top:50%;max-width:none;transform-origin:center center;pointer-events:none}
+#idcap .icstage video{width:100%;height:100%;left:0;top:0;object-fit:cover}
+#idcap .icframe{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:3px solid var(--accent);border-radius:14px;box-shadow:0 0 0 9999px rgba(0,0,0,.62);pointer-events:none}
+#idcap .icframe i{position:absolute;width:26px;height:26px;border:5px solid #fff}
+#idcap .icframe i:nth-child(1){left:-7px;top:-7px;border-right:0;border-bottom:0;border-radius:14px 0 0 0}
+#idcap .icframe i:nth-child(2){right:-7px;top:-7px;border-left:0;border-bottom:0;border-radius:0 14px 0 0}
+#idcap .icframe i:nth-child(3){left:-7px;bottom:-7px;border-right:0;border-top:0;border-radius:0 0 0 14px}
+#idcap .icframe i:nth-child(4){right:-7px;bottom:-7px;border-left:0;border-top:0;border-radius:0 0 14px 0}
+#idcap .icframe .ph{position:absolute;left:7%;top:18%;width:24%;height:58%;border:2px dashed rgba(255,210,31,.55);border-radius:8px}
+#idcap .ichint{position:absolute;left:0;right:0;text-align:center;font-weight:700;font-size:15px;padding:0 16px;text-shadow:0 1px 4px #000;pointer-events:none}
+#idcap .icbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;padding:12px 14px calc(14px + env(safe-area-inset-bottom,0px))}
+#idcap .icbar .btn{min-height:48px}
+#idcap .shutter{width:72px;height:72px;border-radius:50%;border:5px solid #fff;background:var(--accent);padding:0;cursor:pointer}
+#idcap .icchoose{flex:1;display:flex;flex-direction:column;gap:14px;justify-content:center;align-items:stretch;padding:20px;max-width:440px;width:100%;margin:0 auto}
+#idcap .icchoose .btn{min-height:64px;font-size:18px;border-radius:16px}
+#idcap .icdemo{aspect-ratio:85.6/54;border:3px dashed var(--accent);border-radius:14px;display:grid;place-items:center;color:var(--muted);text-align:center;padding:10px}
+#idcap input[type=range]{width:min(320px,70vw);accent-color:var(--accent)}
+#idcap .icprev{flex:1;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;padding:16px}
+#idcap .icprev img{width:min(560px,100%);border-radius:12px;box-shadow:0 6px 22px rgba(0,0,0,.6);background:#fff}
+.newid{display:inline-block;background:#1b5e20;color:#fff;font-size:12px;font-weight:700;border-radius:6px;padding:2px 6px}
+.iexrow{display:grid;grid-template-columns:28px 34px minmax(0,1fr) 92px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.iexrow input[type=checkbox]{width:22px;height:22px;accent-color:var(--ok)}
+.iexrow img{width:92px;border-radius:5px;cursor:zoom-in}
+.iexrow .nothumb{width:92px;aspect-ratio:1.58;background:var(--sunk);border-radius:5px}
+.iexrow input[type=date]{max-width:170px;padding:4px 6px;min-height:34px}
 .yn{position:fixed;inset:0;background:rgba(0,0,0,.6);display:grid;place-items:center;z-index:100;padding:16px}
 .ynbox{background:var(--bg);border:2px solid var(--accent);border-radius:16px;padding:20px;max-width:380px;width:100%}
 .carhead{display:flex;align-items:center;gap:10px;margin:6px 0 2px;padding:6px 12px;border-left:4px solid var(--accent);background:rgba(255,255,255,.04);border-radius:6px;font-size:15px}
@@ -330,7 +365,7 @@ body.full .wrap{max-width:1680px;padding-inline:20px}
     <div class="brand">
       <span></span>
       <div class="title"><div class="team" aria-hidden="true"><svg viewBox="0 0 48 32"><circle cx="11" cy="11" r="5"/><circle cx="37" cy="11" r="5"/><path d="M1 30c0-6 4.5-10 10-10 3 0 5.5 1.2 7.2 3.2A13 13 0 0 0 15 30z"/><path d="M47 30c0-6-4.5-10-10-10-3 0-5.5 1.2-7.2 3.2A13 13 0 0 1 33 30z"/><circle cx="24" cy="9" r="6.5"/><path d="M12 31c0-7.5 5.4-13 12-13s12 5.5 12 13z"/><path class="hand" d="M17 21.5c1.6 1.8 4 2.8 7 2.8s5.4-1 7-2.8"/></svg></div>
-        <div><h1>Ain Ebel - Rmeich - Debel <span>Critical Staff</span></h1><div class="sub">Naqoura - Sector West · v47</div></div></div>
+        <div><h1>Ain Ebel - Rmeich - Debel <span>Critical Staff</span></h1><div class="sub">Naqoura - Sector West · v48</div></div></div>
       <div class="me" id="me"></div>
     </div>
     <nav class="tabs" id="tabs" aria-label="Sections"></nav>
@@ -376,7 +411,7 @@ const MARKS = [['P','Present'],['A','Absent'],['L','Leave'],['S','Sick'],['O','O
 
 const S = { user:null, email:'', owner:false, me:null, team:{}, attendance:{}, notes:[], loaded:false,
   tab: remember('eu.tab') || 'convoy', orders:[], support:[], orderFilter:'open', supportFilter:'pending', openSupportId:null, openOrder:null, month: ym(new Date()), noteFilter:'pending', sites:[], readings:{}, kMonth: ym(new Date()), kFind:'', authMode:'signin', authMsg:'',
-  cvStaff:[], cvLoaded:false, cvCards:{}, cv:{date:'', direction:''}, cvCars:[], cvTrip: remember('eu.cvTrip') || '', cvDays:{}, cvCal:false, cvDate: isoDay(new Date()), cvMonth: isoDay(new Date()).slice(0, 7), cvInfoLoaded:false, cvNotes:[], cvMeta:{}, cvEscorts:null, cvConvs:{}, cvRegs:{}, cvRegsLoaded:false, cvLogins:null, member:false, login:'', profile:null, profileLoaded:false, regDate: regHash(), stCards:{}, cvSecs:null, cvSec:'', cvOnly:false, cvQuery:'', cvBusy:false };
+  cvStaff:[], cvLoaded:false, cvCards:{}, cv:{date:'', direction:''}, cvCars:[], cvTrip: remember('eu.cvTrip') || '', cvDays:{}, cvCal:false, cvDate: isoDay(new Date()), cvMonth: isoDay(new Date()).slice(0, 7), cvInfoLoaded:false, cvNotes:[], cvMeta:{}, cvEscorts:null, cvConvs:{}, cvRegs:{}, cvRegsLoaded:false, cvLogins:null, member:false, login:'', profile:null, profileLoaded:false, regDate: regHash(), stCards:{}, stMeta:{}, cvCardMeta:{}, cvSecs:null, cvSec:'', cvOnly:false, cvQuery:'', cvBusy:false };
 let cvCardsOn = false;
 
 if (!CFG.firebase || !CFG.firebase.apiKey) {
@@ -394,7 +429,7 @@ auth.onAuthStateChanged(u => {
   unsubs.forEach(f => f()); unsubs = []; dataOn = false; cvCardsOn = false; S.cvStaff = []; S.cvCards = {}; S.cvLoaded = false;
   S.user = u; S.email = u && u.email ? u.email.toLowerCase() : ''; S.owner = !!u && S.email === OWNER; S.viewer = !!u && S.email === VIEWER;
   S.member = !!u && isStaffEmail(S.email); S.login = S.member ? S.email.slice(8, S.email.indexOf('@')) : '';
-  S.cvConvs = {}; S.cvRegs = {}; S.cvRegsLoaded = false; S.visits = null; S.visitsOn = false; visitSent = false; S.cvLogins = null; S.profile = null; S.profileLoaded = false; S.stCards = {};
+  S.cvConvs = {}; S.cvRegs = {}; S.cvRegsLoaded = false; S.visits = null; S.visitsOn = false; visitSent = false; S.cvLogins = null; S.profile = null; S.profileLoaded = false; S.stCards = {}; S.stMeta = {}; S.cvCardMeta = {}; icClose();
   S.team = {}; S.attendance = {}; S.notes = []; S.loaded = false; S.me = null;
   if (u && (u.emailVerified || S.owner || S.viewer || S.member)) listen();
   render();
@@ -421,7 +456,7 @@ function listen(){
     unsubs.push(db.collection('convoyLogins').doc(S.login).onSnapshot(d => { S.profile = d.exists ? d.data() : null; S.profileLoaded = true; visitLog(); render(); },
       e => { console.warn(e); S.profileLoaded = true; render(); })); }
   if (S.owner) {
-    unsubs.push(db.collection('convoyStaff').orderBy('no').onSnapshot(s => { S.cvStaff = s.docs.filter(d => typeof d.data().no === 'number').map(d => ({key:d.id, ...d.data()})); S.cvLoaded = true; cvSecMigrate(); cvLoginsSync(false); cvApplyRegs(); cvGroupSync(); render(); }, e => { console.warn(e); S.cvLoaded = true; S.cvDenied = e.code === 'permission-denied'; render(); }));
+    unsubs.push(db.collection('convoyStaff').orderBy('no').onSnapshot(s => { S.cvStaff = s.docs.filter(d => typeof d.data().no === 'number').map(d => ({key:d.id, ...d.data()})); S.cvLoaded = true; cvSecMigrate(); cvLoginsSync(false); cvApplyRegs(); cvGroupSync(); render(); ieRefresh(); }, e => { console.warn(e); S.cvLoaded = true; S.cvDenied = e.code === 'permission-denied'; render(); }));
     cvListenInfo(); cvListenRegs(); cvListenLogins();
   }
 }
@@ -454,7 +489,10 @@ function cvBlobUrl(dataUrl){ const [head, b64] = dataUrl.split(','); const bin =
   return URL.createObjectURL(new Blob([a], {type: (head.match(/data:([^;]+)/) || [])[1] || 'image/jpeg'})); }
 function cvListenCards(){ if (cvCardsOn || !S.owner) return; cvCardsOn = true;
   unsubs.push(db.collection('convoyCards').onSnapshot(s => { s.docChanges().forEach(c => { const k = c.doc.id; if (S.cvCards[k]) URL.revokeObjectURL(S.cvCards[k]); delete S.cvCards[k];
-    const img = c.type !== 'removed' && c.doc.data().img; if (img) S.cvCards[k] = cvBlobUrl(img); }); render(); }, e => console.warn(e))); }
+    const x = c.type !== 'removed' ? c.doc.data() : {}, img = x.img; if (img) S.cvCards[k] = cvBlobUrl(img);
+    if (img) S.cvCardMeta[k] = {at: x.at || 0, by: x.by || ''}; else delete S.cvCardMeta[k];
+    // a picture sent by the staff member: the list knows it has a card now
+    const st = img && S.cvStaff.find(s => s.key === k); if (st && !st.hasImg) db.collection('convoyStaff').doc(k).update({hasImg: true}).catch(e => console.warn(e)); }); render(); ieRefresh(); }, e => console.warn(e))); }
 function listenTeamData(){
   dataOn = true;
   const fail = e => console.warn(e);
@@ -828,7 +866,7 @@ function idLed(iso){ const st = idState(iso); const c = !iso ? 'none' : st === '
   const t = !iso ? 'ID expiry date not set' : st === 'exp' ? 'ID expired ' + fmtD(iso) : 'ID valid until ' + fmtD(iso);
   return `<span class="led ${c}" title="${t}" role="img" aria-label="${t}"></span>`; }
 function ledKey(){ const L = S.cvStaff || []; if (!L.length) return ''; const exp = L.filter(x => x.idExp && idState(x.idExp) === 'exp').length, none = L.filter(x => !x.idExp).length;
-  return `<div class="ledkey small"><b>ID cards:</b><span><span class="led ok"></span>Valid ${L.length - exp - none}</span><span><span class="led none"></span>Date not set ${none}</span><span><span class="led exp"></span>Expired ${exp}</span></div>`; }
+  return `<div class="ledkey small"><b>ID cards:</b><span><span class="led ok"></span>Valid ${L.length - exp - none}</span><span><span class="led none"></span>Date not set ${none}</span><span><span class="led exp"></span>Expired ${exp}</span>${(n => n ? `<button class="btn sm" data-act="idExpSheet"><span class="newid">🆕 ${n} new ID card${n > 1 ? 's' : ''}</span> Set dates</button>` : '')(L.filter(isNewId).length)}</div>`; }
 function idTag(iso){ const st = idState(iso); return st === 'exp' ? `<span class="idtag">⚠ ID expired ${fmtD(iso)}</span>` : st === 'soon' ? `<span class="idtag soon">ID expires ${fmtD(iso)}</span>` : ''; }
 const cvT = () => S.cvTrip === 'TO' || S.cvTrip === 'FROM' ? S.cvTrip : 'TO';
 const cvEditable = () => !S.viewer && S.cvDate >= isoDay(new Date()); // today and later can change; past dates are a record
@@ -1026,9 +1064,128 @@ function cvLoginSheet(){ const want = cvLoginWanted(), have = S.cvLogins || {}, 
 
 // the whole group, for the staff page on days with no convoy: name, ID and section only
 function cvGroupSync(){ if (!S.owner || !S.cvInfoLoaded) return;
-  const list = S.cvStaff.map(s => ({key: s.key, no: s.no, name: s.name || '', idNo: s.idNo || '', section: s.section || '', idExp: s.idExp || ''}));
+  const list = S.cvStaff.map(s => ({key: s.key, no: s.no, name: s.name || '', idNo: s.idNo || '', section: s.section || '', idExp: s.idExp || '', idExpAt: s.idExpAt || 0}));
   if (JSON.stringify(list) === JSON.stringify(S.cvGroup || null)) return; S.cvGroup = list;
   db.collection('convoyInfo').doc('group').set({kind: 'group', list}).catch(e => console.warn(e)); }
+
+/* --- Staff: upload a new ID card picture (camera or gallery), fitted in a card-shaped guide frame --- */
+// output: landscape picture with the proportions of an ID card (85.6 x 54 mm), 1000 px wide
+const ID_W = 1000, ID_H = Math.round(ID_W * 54 / 85.6);
+const IC = {stream: null, img: null, x: 0, y: 0, s: 1, r: 0, base: 1, f: null, pts: new Map(), out: '', busy: false};
+function icEl(){ let w = document.getElementById('idcap');
+  if (!w) { w = document.createElement('div'); w.id = 'idcap'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); document.body.appendChild(w); } return w; }
+function icStop(){ if (IC.stream) { IC.stream.getTracks().forEach(t => t.stop()); IC.stream = null; } }
+function icClose(){ icStop(); IC.img = null; IC.out = ''; IC.pts.clear(); const w = document.getElementById('idcap'); if (w) w.remove(); }
+const icHead = t => `<div class="ichead"><h2>${t}</h2><button class="btn" data-ic="close">✕ Close</button></div>`;
+const icFrameHtml = '<div class="icframe"><i></i><i></i><i></i><i></i></div>';
+function icChoose(){ icStop(); IC.pts.clear(); const w = icEl();
+  w.innerHTML = `${icHead('New ID card picture')}<div class="icchoose">
+    <div class="icdemo"><span>Your ID card goes inside a frame like this one.<br>Lay the card flat, in good light, with no shine on it.</span></div>
+    <button class="btn primary" data-ic="camera">📷 Take a photo</button>
+    <button class="btn" data-ic="gallery">🖼 Choose from gallery</button>
+    <p class="small" style="color:var(--muted);margin:0;text-align:center">Only your ID card picture changes. Nothing else on your account.</p></div>`; }
+function icPickFile(camera){ const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; if (camera) i.setAttribute('capture', 'environment');
+  i.addEventListener('change', () => { const f = i.files && i.files[0]; if (f) icLoadFile(f); }); i.click(); }
+// the frame keeps the ID card's proportions and fits the screen; the hint sits under it
+function icLayout(){ const st = document.querySelector('#idcap .icstage'); if (!st) return null; const W = st.clientWidth, H = st.clientHeight;
+  let fw = Math.min(W * .9, 720), fh = fw * 54 / 85.6; if (fh > H * .6) { fh = H * .6; fw = fh * 85.6 / 54; }
+  const fr = st.querySelector('.icframe'); fr.style.width = fw + 'px'; fr.style.height = fh + 'px';
+  const h = st.querySelector('[data-hint]'); if (h) h.style.top = (H / 2 + fh / 2 + 14) + 'px';
+  const t = st.querySelector('[data-top]'); if (t) t.style.top = Math.max(8, H / 2 - fh / 2 - 34) + 'px';
+  IC.f = {W, H, fw, fh}; return IC.f; }
+async function icCamera(){
+  if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) { icPickFile(true); return; }
+  const w = icEl();
+  w.innerHTML = `${icHead('Take a photo of your ID card')}<div class="icstage"><video playsinline muted autoplay></video>${icFrameHtml}
+    <div class="ichint" data-top>Front of the card · flat · good light</div><div class="ichint" data-hint>Hold the phone straight above the card. Fit its edges on the yellow frame.</div></div>
+    <div class="icbar"><button class="btn" data-ic="choose">← Back</button><button class="shutter" data-ic="snap" aria-label="Take the photo"></button><button class="btn" data-ic="camfile">Phone camera</button></div>`;
+  icLayout();
+  try { const s = await navigator.mediaDevices.getUserMedia({audio: false, video: {facingMode: {ideal: 'environment'}, width: {ideal: 1920}, height: {ideal: 1080}}});
+    const v = document.querySelector('#idcap video'); if (!v) { s.getTracks().forEach(t => t.stop()); return; }
+    IC.stream = s; v.srcObject = s; await v.play().catch(() => {}); }
+  catch (e) { console.warn(e); icStop(); const h = document.querySelector('#idcap [data-hint]');
+    if (h) h.innerHTML = 'The camera could not open on this page.<br>Tap <b>Phone camera</b> below, or allow the camera for this site and try again.'; } }
+function icSnap(){ const v = document.querySelector('#idcap video'), st = document.querySelector('#idcap .icstage'); if (!v || !v.videoWidth || !st) return;
+  const c = document.createElement('canvas'); c.width = v.videoWidth; c.height = v.videoHeight; c.getContext('2d').drawImage(v, 0, 0);
+  // the video fills the screen ("cover"), so the photo starts exactly as it looked in the frame
+  const cover = Math.max(st.clientWidth / c.width, st.clientHeight / c.height);
+  icStop(); loadImg(c.toDataURL('image/jpeg', .92)).then(im => icAdjust(im, cover)); }
+async function icLoadFile(f){ const url = URL.createObjectURL(f);
+  try { const im = await loadImg(url), k = Math.min(1, 2400 / Math.max(im.naturalWidth, im.naturalHeight));
+    const c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+    c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); icAdjust(await loadImg(c.toDataURL('image/jpeg', .92)), 0); }
+  catch (e) { console.warn(e); toast('That file could not be read as a picture. Choose a photo of your ID card.', true); }
+  finally { URL.revokeObjectURL(url); } }
+// zoom slider 0..1000 maps to the start size divided or multiplied by up to 6
+const icZoomOf = s => Math.round(500 + 500 * Math.log(s / IC.base) / Math.log(6));
+function icDraw(){ const im = document.querySelector('#idcap .icstage>img'); if (!im || !IC.img) return;
+  IC.s = Math.min(IC.base * 6, Math.max(IC.base / 6, IC.s));
+  im.style.width = IC.img.naturalWidth + 'px'; im.style.height = IC.img.naturalHeight + 'px';
+  im.style.transform = `translate(-50%,-50%) translate(${IC.x}px,${IC.y}px) rotate(${IC.r}deg) scale(${IC.s})`;
+  const z = document.querySelector('#idcap [data-iczoom]'); if (z) z.value = icZoomOf(IC.s); }
+function icAdjust(im, scale, keep){ IC.img = im; IC.pts.clear(); if (!keep) { IC.r = 0; IC.x = 0; IC.y = 0; } const w = icEl();
+  w.innerHTML = `${icHead('Fit your ID card in the frame')}<div class="icstage" data-icstage><img alt="">${icFrameHtml}
+    <div class="ichint" data-top>Line up the card's edges with the yellow frame</div><div class="ichint" data-hint>Drag to move · pinch or use the slider to zoom · Turn if it is sideways</div></div>
+    <div class="icbar"><label class="small" style="display:flex;align-items:center;gap:8px">➖<input type="range" min="0" max="1000" value="500" data-iczoom aria-label="Zoom">➕</label></div>
+    <div class="icbar" style="padding-top:0"><button class="btn" data-ic="choose">↺ Another photo</button><button class="btn" data-ic="rot">Turn ↻</button><button class="btn primary" data-ic="crop">✓ Use this</button></div>`;
+  w.querySelector('.icstage>img').src = im.src;
+  const f = icLayout(); if (!keep) { IC.base = scale || Math.max(f.fw / im.naturalWidth, f.fh / im.naturalHeight); IC.s = IC.base; }
+  icDraw(); icGestures(w.querySelector('[data-icstage]')); }
+// one finger moves the picture, two fingers zoom it; a mouse wheel zooms too
+function icGestures(st){
+  const mid = () => { const p = [...IC.pts.values()]; return p.length < 2 ? p[0] : {x: (p[0].x + p[1].x) / 2, y: (p[0].y + p[1].y) / 2, d: Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y)}; };
+  let last = null;
+  st.addEventListener('pointerdown', e => { st.setPointerCapture(e.pointerId); IC.pts.set(e.pointerId, {x: e.clientX, y: e.clientY}); last = mid(); });
+  st.addEventListener('pointermove', e => { if (!IC.pts.has(e.pointerId)) return; IC.pts.set(e.pointerId, {x: e.clientX, y: e.clientY}); const m = mid(); if (!last || !m) return;
+    IC.x += m.x - last.x; IC.y += m.y - last.y; if (m.d && last.d) IC.s *= m.d / last.d; last = m; icDraw(); });
+  const up = e => { IC.pts.delete(e.pointerId); last = mid(); };
+  st.addEventListener('pointerup', up); st.addEventListener('pointercancel', up);
+  st.addEventListener('wheel', e => { e.preventDefault(); IC.s *= Math.exp(-e.deltaY / 500); icDraw(); }, {passive: false}); }
+function icCrop(){ const f = IC.f; if (!f || !IC.img) return; const k = ID_W / f.fw, c = document.createElement('canvas'); c.width = ID_W; c.height = ID_H;
+  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, ID_W, ID_H); g.imageSmoothingQuality = 'high';
+  // the frame is in the middle of the screen, so the middle of the screen is the middle of the picture
+  g.translate(ID_W / 2 + IC.x * k, ID_H / 2 + IC.y * k); g.rotate(IC.r * Math.PI / 180); g.scale(IC.s * k, IC.s * k);
+  g.drawImage(IC.img, -IC.img.naturalWidth / 2, -IC.img.naturalHeight / 2);
+  let q = .85, d = c.toDataURL('image/jpeg', q); while (d.length > 700000 && q > .45) { q -= .1; d = c.toDataURL('image/jpeg', q); }
+  IC.out = d; const w = icEl();
+  w.innerHTML = `${icHead('Check your ID card')}<div class="icprev"><img alt="Your new ID card" src="${d}"><p style="margin:0;text-align:center">Is the whole card inside, straight and easy to read?</p></div>
+    <div class="icbar"><button class="btn" data-ic="back">← Adjust again</button><button class="btn primary" data-ic="send">✓ Send to the Admin</button></div>`; }
+async function icSend(btn){ const key = S.profile && S.profile.key; if (!key || !IC.out || IC.busy) return; IC.busy = true; btn.disabled = true; btn.textContent = 'Sending…';
+  try { const at = Date.now(); await db.collection('convoyCards').doc(key).set({img: IC.out, at, by: 'staff'});
+    S.stCards[key] = IC.out; S.stMeta[key] = {at, by: 'staff'}; icClose(); render(); toast('✓ New ID card sent. The Admin will update the expiry date.'); }
+  catch (e) { console.warn(e); btn.disabled = false; btn.textContent = '✓ Send to the Admin';
+    toast(e.code === 'permission-denied' ? 'The database refused the picture. Please tell the Admin.' : 'Not sent. Check your connection and try again.', true); }
+  finally { IC.busy = false; } }
+document.addEventListener('click', e => { const b = e.target.closest('#idcap [data-ic]'); if (!b) return; const a = b.dataset.ic;
+  if (a === 'close') icClose(); else if (a === 'choose') icChoose(); else if (a === 'camera') icCamera(); else if (a === 'gallery') icPickFile(false);
+  else if (a === 'camfile') { icStop(); icPickFile(true); } else if (a === 'snap') icSnap();
+  else if (a === 'rot') { IC.r = (IC.r + 90) % 360; icDraw(); } else if (a === 'crop') icCrop();
+  else if (a === 'back') icAdjust(IC.img, 0, true); else if (a === 'send') icSend(b); });
+document.addEventListener('input', e => { if (!e.target.matches('#idcap [data-iczoom]')) return; IC.s = IC.base * Math.pow(6, (Number(e.target.value) - 500) / 500); icDraw(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.getElementById('idcap')) icClose(); });
+window.addEventListener('resize', () => { if (document.querySelector('#idcap .icstage')) { icLayout(); icDraw(); } });
+
+/* --- Admin: ID card expiry dates, one by one or many at once; staff who uploaded a new card show 🆕 until their date is set --- */
+const isNewId = s => { const m = S.cvCardMeta[s.key]; return !!(m && m.by === 'staff' && m.at > (s.idExpAt || 0)); };
+const idBad = s => !s.idExp || idState(s.idExp) === 'exp';
+const IE = {date: '2027-06-30', filter: 'all', ticks: new Set()};
+function ieList(){ return S.cvStaff.filter(s => IE.filter === 'new' ? isNewId(s) : IE.filter === 'bad' ? idBad(s) : true); }
+function idExpSheet(){ const L = ieList(), keys = new Set(S.cvStaff.map(s => s.key)), n = [...IE.ticks].filter(k => keys.has(k)).length, allOn = L.length && L.every(s => IE.ticks.has(s.key));
+  return `<div class="row" style="margin-bottom:12px"><h2 style="margin:0">ID expiry dates</h2><span class="spacer"></span><button class="btn ghost" data-act="close">Close</button></div>
+  <div class="stack" style="gap:10px">
+  <p class="small muted" style="margin:0">Tick the staff, pick the date and press Set. To change one person, change the date in their row. Staff send their new ID card from their own page; they show 🆕 until you set their date.</p>
+  <div class="row" style="gap:8px;align-items:flex-end"><label class="f" style="margin:0">New expiry date<input type="date" id="ieDate" value="${esc(IE.date)}"></label><button class="btn primary" data-act="ieSet" ${n ? '' : 'disabled'}>Set for ${n} ticked</button></div>
+  <div class="row" style="gap:6px;flex-wrap:wrap">${[['all', 'All', S.cvStaff.length], ['new', '🆕 New ID card', S.cvStaff.filter(isNewId).length], ['bad', 'Expired or no date', S.cvStaff.filter(idBad).length]]
+    .map(([k, l, c]) => `<button class="car" data-act="ieFilter" data-v="${k}" aria-pressed="${IE.filter === k}">${l} <b>${c}</b></button>`).join('')}</div>
+  <label class="row small" style="gap:8px;cursor:pointer;flex-wrap:nowrap"><input type="checkbox" data-ieall ${allOn ? 'checked' : ''} style="width:22px;height:22px;accent-color:var(--ok)"> Tick all shown (${L.length})</label>
+  <div>${L.map(s => { const img = S.cvCards[s.key], m = S.cvCardMeta[s.key];
+    return `<div class="iexrow"><input type="checkbox" data-ietick="${esc(s.key)}" ${IE.ticks.has(s.key) ? 'checked' : ''} aria-label="Tick ${esc(s.name)}"><span class="cvno" style="font-size:16px">${s.no}</span>
+    <span style="min-width:0"><span class="nmx">${esc(s.name)}</span><span class="row small" style="gap:6px">${idLed(s.idExp)}<input type="date" data-ieone="${esc(s.key)}" value="${esc(s.idExp || '')}" aria-label="ID expiry date of ${esc(s.name)}">${isNewId(s) ? `<span class="newid">🆕 ${fmtD(isoDay(new Date(m.at)))}</span>` : ''}</span></span>
+    ${img ? `<img alt="ID card of ${esc(s.name)}" src="${img}" data-act="ieZoom" data-id="${esc(s.key)}">` : '<span class="nothumb"></span>'}</div>`; }).join('') || '<div class="empty small">Nobody here.</div>'}</div></div>`; }
+function ieRefresh(){ if (S.sheetKind !== 'idexp' || $('#sheet').hidden) return; const a = document.activeElement;
+  if (a && a.closest('#panel') && a.type === 'date') return; const p = $('#panel'), sc = p.scrollTop; p.innerHTML = idExpSheet(); p.scrollTop = sc; }
+async function ieSave(keys, date){ const at = Date.now();
+  for (let i = 0; i < keys.length; i += 400) { const b = db.batch(); keys.slice(i, i + 400).forEach(k => b.update(db.collection('convoyStaff').doc(k), {idExp: date, idExpAt: at})); await b.commit(); } }
 /* --- Visits: each staff sign-in is recorded; only the supervisor reads the archive --- */
 let visitSent = false;
 function visitLog(){ if (visitSent || !S.member || !S.profile) return; visitSent = true;
@@ -1094,7 +1251,7 @@ function stByCar(date, T, l){ const r = recOf(date, T), plateOf = k => { const v
   if (!plates.length) return `<div class="stgrid">${l.map(x => stCard(x)).join('')}</div>`;
   return [...plates, ...(groups[''] ? [''] : [])].map(pl => `<div class="carhead">${pl ? '🚗 <b>' + esc(pl) + '</b>' : '<b>No car yet</b>'}<span class="small muted">${groups[pl].length} staff</span></div><div class="stgrid">${groups[pl].map(x => stCard(x)).join('')}</div>`).join(''); }
 function stCard(x, cls){ const img = S.stCards[x.key];
-  if (img === undefined) { S.stCards[x.key] = null; db.collection('convoyCards').doc(x.key).get().then(d => { S.stCards[x.key] = d.exists && d.data().img || ''; render(); }).catch(() => { S.stCards[x.key] = ''; render(); }); }
+  if (img === undefined) { S.stCards[x.key] = null; db.collection('convoyCards').doc(x.key).get().then(d => { const v = d.exists ? d.data() : {}; S.stCards[x.key] = v.img || ''; if (v.img) S.stMeta[x.key] = {at: v.at || 0, by: v.by || ''}; render(); }).catch(() => { S.stCards[x.key] = ''; render(); }); }
   return `<div class="card stcard ${cls || ''} ${S.profile && x.key === S.profile.key ? 'me' : ''}"><div class="row" style="gap:8px;flex-wrap:nowrap"><span class="cvno">${x.no}</span><span style="min-width:0;flex:1"><span class="nmx">${esc(x.name)}</span><span class="small muted" style="font-family:var(--f-mono)">${esc(x.idNo || '')}</span></span></div>
   <div class="cvthumb">${img ? `<img alt="ID card of ${esc(x.name)}" src="${img}">` : img === '' ? 'No ID card' : 'Loading picture…'}</div>
   <div class="stack" style="gap:6px;align-items:flex-start"><span class="cvsecname" style="text-align:left">${esc(x.section || '')}</span>${x.plate ? `<span class="plate">🚗 ${esc(x.plate)}</span>` : ''}</div></div>`; }
@@ -1117,13 +1274,17 @@ function regView(){
   const ncText = S.cvNotice && S.cvNotice.text.trim(), ncOpen = S.cvNotice && S.cvNotice.showClose && closeLine(), ncShut = S.cvNotice && S.cvNotice.showClose && !ncOpen && closedLine();
   const nb = ncText || ncOpen || ncShut ? `<div class="notice${ncShut ? ' shut' : ''}"><b>📢 Notice</b>${ncText ? `<div style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(S.cvNotice.text)}</div>` : ''}${ncOpen ? `<div style="font-weight:700">⏰ ${esc(ncOpen)}</div>` : ''}${ncShut ? `<div style="font-weight:700">⛔ ${esc(ncShut)}</div>` : ''}</div>` : '';
   const p = S.profile, myImg = S.stCards[p.key]; if (myImg === undefined) stCard({key: p.key});
-  const myExp = ((S.cvGroup || []).find(x => x.key === p.key) || {}).idExp || '', myIdSt = idState(myExp);
-  const idAlert = myIdSt === 'exp' ? `<div class="idalert" role="alert"><b>⚠ Your ID card has expired</b><div>It expired on ${fmtD(myExp)}. Please renew your ID card and send the new one to the Admin.</div></div>`
-    : myIdSt === 'soon' ? `<div class="idalert soon"><b>ID card expiring soon</b><div>Your ID card expires on ${fmtD(myExp)}. Please renew it in time and send the new one to the Admin.</div></div>` : '';
-  const me = `<aside class="stme"><div class="card${myIdSt === 'exp' ? ' idexp' : ''}"><div class="row" style="gap:8px;flex-wrap:nowrap"><p class="panelh" style="margin:0">My ID card</p><span class="spacer"></span>${idLed(myExp)}</div>${idTag(myExp)}
-    ${myImg ? `<img alt="My ID card" src="${myImg}" data-act="myIdZoom">` : `<div class="cvthumb">${myImg === '' ? 'No ID card yet. Send it to the Admin.' : 'Loading picture…'}</div>`}
+  const myG = (S.cvGroup || []).find(x => x.key === p.key) || {}, myExp = myG.idExp || '', myIdSt = idState(myExp), myMeta = S.stMeta[p.key];
+  // a new picture sent after the Admin last set the date: waiting for the Admin
+  const sent = !!(myMeta && myMeta.by === 'staff' && myMeta.at > (myG.idExpAt || 0)), upBtn = '<button class="btn sm" data-act="idUp">📷 Upload my new ID card</button>';
+  const idAlert = sent && (myIdSt || !myExp) ? `<div class="idsent" role="status"><b>✓ New ID card sent on ${fmtD(isoDay(new Date(myMeta.at)))}</b><div>The Admin will check it and update your expiry date.</div></div>`
+    : myIdSt === 'exp' ? `<div class="idalert" role="alert"><b>⚠ Your ID card has expired</b><div>It expired on ${fmtD(myExp)}. Please renew your ID card and upload a photo of the new one here.</div>${upBtn}</div>`
+    : myIdSt === 'soon' ? `<div class="idalert soon"><b>ID card expiring soon</b><div>Your ID card expires on ${fmtD(myExp)}. Once renewed, upload a photo of the new one here.</div>${upBtn}</div>` : '';
+  const me = `<aside class="stme"><div class="card${myIdSt === 'exp' ? ' idexp' : ''}"><div class="row" style="gap:8px;flex-wrap:nowrap"><p class="panelh" style="margin:0">My ID card</p><span class="spacer"></span>${idLed(myExp)}</div>${sent ? '' : idTag(myExp)}
+    ${myImg ? `<img alt="My ID card" src="${myImg}" data-act="myIdZoom">` : `<div class="cvthumb">${myImg === '' ? 'No ID card yet. Upload it below.' : 'Loading picture…'}</div>`}
+    <button class="btn sm primary idup" data-act="idUp">📷 New ID card</button>
     <div class="stmeinfo"><b>${esc(p.name)}</b><div class="small muted" style="font-family:var(--f-mono)">${esc(p.idNo || '')}</div><div class="small" style="color:var(--accent);font-weight:700">${esc(p.section || '')}</div></div>
-    <div class="small stmeinfo" style="font-weight:700;color:${!myExp ? '#ff6b61' : myIdSt === 'exp' ? '#ff6b61' : '#3ddc5a'}">${!myExp ? 'Expiry date not set yet. Please inform the Admin.' : myIdSt === 'exp' ? 'Expired on ' + fmtD(myExp) + '. Send the new ID card to the Admin.' : 'Valid until ' + fmtD(myExp)}</div></div></aside>`;
+    <div class="small stmeinfo" style="font-weight:700;color:${!myExp ? '#ff6b61' : myIdSt === 'exp' ? '#ff6b61' : '#3ddc5a'}">${sent && (myIdSt === 'exp' || !myExp) ? 'New ID card sent. Waiting for the Admin to set the date.' : !myExp ? 'Expiry date not set yet. Please inform the Admin.' : myIdSt === 'exp' ? 'Expired on ' + fmtD(myExp) + '. Upload the new ID card.' : 'Valid until ' + fmtD(myExp)}</div></div></aside>`;
   const wrap = inner => `${idAlert}${nb}<div class="stlayout">${side}${me}<section class="stack" style="min-width:0">${back}${inner}${notesHtml}</section></div>`;
   if (!date) { const g = (S.cvGroup || []).slice().sort(bySection), nextUp = all.filter(d => d > today)[0];
     return wrap(`<div class="card stack" style="gap:6px;border-color:var(--accent)"><div class="row"><h2 style="margin:0">Our group</h2><span class="spacer"></span><span class="st no">No convoy today</span></div>
@@ -1241,7 +1402,7 @@ function cvCard(s){ const img = S.cvCards[s.key], T = cvT(), on = onTrip(T, s.ke
   <label class="pick"><input type="checkbox" data-cvtick="${esc(s.key)}" ${on?'checked':''} aria-label="${esc(TRIP[T].name)}: ${esc(s.name)}">
   <span class="cvno">${s.no}</span><span style="min-width:0;flex:1"><span class="nmx">${esc(s.name)}</span><span class="small muted" style="font-family:var(--f-mono)">${esc(s.idNo||'No ID number')}</span></span></label>
   <div class="cvthumb">${img ? `<img alt="ID card of ${esc(s.name)}" src="${img}">` : (s.hasImg ? 'Loading picture…' : 'No ID card')}${idTag(s.idExp)}</div>
-  <div class="meta"><span style="font-family:var(--f-mono)">${esc(s.phone||'No phone')}</span><span class="small" style="overflow-wrap:anywhere">${s.email ? esc(s.email) : '<span class="muted">No email</span>'}</span>${(rg => rg ? `<span class="regtag">✍ Registered: ${esc(TRIP[rg.dir].name)}${rg.canDrive ? ' · 🚗 can drive' : ''}</span>` : '')(regOf(S.cvDate, s.key))}</div>
+  <div class="meta">${isNewId(s) ? `<span class="newid">🆕 New ID card sent ${fmtD(isoDay(new Date(S.cvCardMeta[s.key].at)))}</span>` : ''}<span style="font-family:var(--f-mono)">${esc(s.phone||'No phone')}</span><span class="small" style="overflow-wrap:anywhere">${s.email ? esc(s.email) : '<span class="muted">No email</span>'}</span>${(rg => rg ? `<span class="regtag">✍ Registered: ${esc(TRIP[rg.dir].name)}${rg.canDrive ? ' · 🚗 can drive' : ''}</span>` : '')(regOf(S.cvDate, s.key))}</div>
   <select class="cvcar" data-cvcar="${esc(s.key)}" aria-label="Vehicle for ${esc(s.name)}">${cvCarOptions(carOf(T, s.key))}</select>
   <div class="row"><span class="cvlbl"><span class="pill ${on?'p-done':'p-off'}">${on ? esc(TRIP[T].name) : 'Not on this trip'}</span><span class="cvsecname">${esc(secOf(s))}</span></span><span class="spacer"></span><button class="btn sm ghost" data-act="cvEdit" data-id="${esc(s.key)}">Edit</button></div></div>`; }
 
@@ -1270,7 +1431,8 @@ function cvOwnerView(){
       ${ed && isConvoy(S.cvDate) ? '<button class="btn sm danger" data-act="cvDelete">🗑 Delete convoy</button>' : ''}</div>
     ${ed ? regBox() : ''}
     <button class="btn" data-act="cvRepOpen">Monthly report</button>
-    <button class="btn" data-act="cvLoginSheet">Staff logins</button></aside>`;
+    <button class="btn" data-act="cvLoginSheet">Staff logins</button>
+    <button class="btn" data-act="idExpSheet">ID expiry dates${S.cvStaff.filter(isNewId).length ? ' <span class="newid">🆕 ' + S.cvStaff.filter(isNewId).length + '</span>' : ''}</button></aside>`;
   const right = `<aside class="cvright">
     <div class="card stack" style="gap:8px"><p class="panelh">Vehicles · ${esc(TRIP[T].name)}</p>
       ${ed ? `<div class="carlist">${cvPlates().map(c => { const d = driverOf(T, c.plate); const n = cvInCar(T, c.plate).length, full = c.seats && n > c.seats;
@@ -1306,7 +1468,7 @@ function convoyView(){
   if (S.owner) return cvOwnerView();
   const ed = cvEditable(), dt = new Date(S.cvDate + 'T12:00');
   return `<div class="stack">
-  <div class="row"><h2 style="margin:0">Convoy</h2><span class="spacer"></span>${S.owner ? '<button class="btn" data-act="cvLoginSheet">Staff logins</button>' : ''}<button class="btn ${S.cvCal ? '' : 'primary'}" data-act="cvCal" aria-expanded="${S.cvCal}">${S.cvCal ? 'Close calendar' : 'Open calendar'}</button></div>
+  <div class="row"><h2 style="margin:0">Convoy</h2><span class="spacer"></span>${S.owner ? '<button class="btn" data-act="cvLoginSheet">Staff logins</button><button class="btn" data-act="idExpSheet">ID expiry dates</button>' : ''}<button class="btn ${S.cvCal ? '' : 'primary'}" data-act="cvCal" aria-expanded="${S.cvCal}">${S.cvCal ? 'Close calendar' : 'Open calendar'}</button></div>
   ${S.cvCal ? calView() : ''}
   <div class="card stack" style="gap:10px;border-color:var(--accent)">
     <div class="row"><h2 style="margin:0">${DAYS[dt.getDay()]} ${fmtD(S.cvDate)}</h2><span class="spacer"></span><span class="st ${ed ? 'ok' : 'no'}">${ed ? '✓ Changes save automatically' : S.viewer ? 'View only' : 'Past date: view only'}</span></div>
@@ -1421,7 +1583,7 @@ async function cvSave(){ const name = val('cvName'); if (!name) { $('#cvFormMsg'
   const btn = $('#cvSave'); btn.disabled = true; btn.textContent = 'Saving…';
   const email = val('cvEmail').toLowerCase();
   if (email && !/^[^\s@;,]+@[^\s@;,]+\.[^\s@;,]+$/.test(email)) { $('#cvFormMsg').textContent = 'That email does not look right, for example name@un.org'; btn.disabled = false; btn.textContent = 'Save'; return; }
-  const body = {name, idNo: val('cvIdNo'), section: val('cvSec'), phone: val('cvPhone'), email, idExp: val('cvIdExp')};
+  const body = {name, idNo: val('cvIdNo'), section: val('cvSec'), phone: val('cvPhone'), email, idExp: val('cvIdExp')}; if (body.idExp) body.idExpAt = Date.now();
   try {
     const key = cvEditing ? cvEditing.key : cvKey(cvNext());
     if (cvPending) { await db.collection('convoyCards').doc(key).set({img: cvPending}); body.hasImg = true; }
@@ -1599,7 +1761,15 @@ document.addEventListener('click', e => {
     else { t.dataset.confirm = 1; t.textContent = 'Tap again'; t.classList.add('danger'); } }
   if (a === 'noticeDel') { if (t.dataset.confirm) db.collection('convoyInfo').doc('notice').delete().then(() => toast('Notice removed')).catch(failed); else { t.dataset.confirm = 1; t.textContent = 'Tap again to remove'; t.classList.add('danger'); } return; }
   if (a === 'mlCopy') { const v = ($('#ml' + t.dataset.v) || {}).value || ''; if (v) copyText(v, v.split(';').length + ' emails copied · ' + TRIP[t.dataset.v].name); return; }
-  if (a === 'myIdZoom') { const img = S.profile && S.stCards[S.profile.key]; if (img) openSheet(`<div class="row" style="margin-bottom:10px"><h2 style="margin:0">My ID card</h2><span class="spacer"></span><button class="btn ghost" data-act="close">Close</button></div><img alt="My ID card" src="${img}" style="width:100%;border-radius:12px">`, null, 'convoy'); return; }
+  if (a === 'myIdZoom') { const img = S.profile && S.stCards[S.profile.key]; if (img) openSheet(`<div class="row" style="margin-bottom:10px"><h2 style="margin:0">My ID card</h2><span class="spacer"></span><button class="btn ghost" data-act="close">Close</button></div><img alt="My ID card" src="${img}" style="width:100%;border-radius:12px"><button class="btn primary" data-act="idUp" style="width:100%;margin-top:12px">📷 Upload my new ID card</button>`, null, 'convoy'); return; }
+  if (a === 'idUp') { if (S.member && S.profile) { closeSheet(); icChoose(); } return; }
+  if (a === 'idExpSheet') { if (S.owner) openSheet(idExpSheet(), null, 'idexp'); return; }
+  if (a === 'ieFilter') { IE.filter = t.dataset.v; ieRefresh(); return; }
+  if (a === 'ieZoom') { const s = S.cvStaff.find(x => x.key === t.dataset.id), img = S.cvCards[t.dataset.id]; if (s && img) $('#panel').innerHTML = `<div class="row" style="margin-bottom:10px"><button class="btn" data-act="idExpSheet">← Back</button><h2 style="margin:0;flex:1;min-width:0" class="nmx">${s.no}. ${esc(s.name)}</h2></div><img alt="ID card of ${esc(s.name)}" src="${img}" style="width:100%;border-radius:12px;background:#fff">`; return; }
+  if (a === 'ieSet') { const date = ($('#ieDate') || {}).value || IE.date, keys = [...IE.ticks].filter(k => S.cvStaff.some(s => s.key === k));
+    if (!date) { toast('Pick the expiry date first'); return; } if (!keys.length) return; IE.date = date;
+    askYesNo('Set the ID expiry date?', `<b>${fmtD(date)}</b> for ${keys.length} staff`).then(y => { if (!y) return;
+      ieSave(keys, date).then(() => { IE.ticks.clear(); toast('ID expiry ' + fmtD(date) + ' set for ' + keys.length + ' staff'); ieRefresh(); }).catch(failed); }); return; }
   if (a === 'visExp') { visExport(t.dataset.v); return; }
   if (a === 'visDel') { const vs = S.visits || []; if (!vs.length) { toast('The archive is already empty'); return; }
     askYesNo('Delete the whole archive?', `All <b>${vs.length} sign-ins</b> will be deleted for good. Export to Excel or PDF first if you want to keep a copy.`, true).then(async y => { if (!y) return;
@@ -1637,6 +1807,10 @@ function authError(err){
 }
 document.addEventListener('change', e => {
   const t = e.target;
+  if (t.id === 'ieDate') { IE.date = t.value; return; }
+  if (t.dataset.ietick) { if (t.checked) IE.ticks.add(t.dataset.ietick); else IE.ticks.delete(t.dataset.ietick); ieRefresh(); return; }
+  if (t.dataset.ieall !== undefined) { ieList().forEach(s => t.checked ? IE.ticks.add(s.key) : IE.ticks.delete(s.key)); ieRefresh(); return; }
+  if (t.dataset.ieone) { const k = t.dataset.ieone, v = t.value; if (v && v < '2000') return; db.collection('convoyStaff').doc(k).update({idExp: v, idExpAt: Date.now()}).then(() => { t.blur(); toast(v ? 'ID expiry ' + fmtD(v) + ' saved' : 'ID expiry date removed'); ieRefresh(); }).catch(failed); return; }
   if (t.dataset.cvtick) { const s = S.cvStaff.find(x => x.key === t.dataset.cvtick), nm = s ? s.name : 'this person', T = cvT();
     const key = t.dataset.cvtick, want = t.checked; t.checked = !want;
     askYesNo(want ? 'Add to the list?' : 'Remove from the list?', `<b>${esc(nm)}</b> ${want ? 'to' : 'from'} ${TRIP[T].name} on ${fmtD(S.cvDate)}`, !want).then(y => { if (y) { t.checked = want; cvTick(key, want); } }); return; }
