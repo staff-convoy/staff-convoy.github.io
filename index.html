@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="v49">
+<meta name="app-version" content="v50">
 <meta name="theme-color" content="#0B1F3F">
 <title>Critical Staff</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
@@ -1650,14 +1650,25 @@ function iscrLibs(){ return iscrLib || (iscrLib = ['convoy/exceljs.min.js', 'con
    documents (it has the route map and the authorities' names), in parts because it is bigger than one document can hold. --- */
 const DECONF_DOC = n => db.collection('private').doc('deconf_form' + (n ? '_' + n : ''));
 const DECONF_PART = 800000;
-let deconfMeta, deconfB64 = ''; // deconfMeta: undefined not checked yet, 'wait' checking, null no form yet, else {name, parts, at}
+let deconfMeta, deconfB64 = '', deconfNos; // deconfNos: {date: request number}, kept in private/deconf_numbers
+// each convoy gets its request number the first time its deconfliction is made, counting from 1; it never changes after
+const DECONF_NOS = () => db.collection('private').doc('deconf_numbers');
+function deconfNosLoad(){ if (deconfNos) return; deconfNos = 'wait'; DECONF_NOS().get().then(d => { deconfNos = d.exists && d.data().dates || {}; }).catch(e => { console.warn(e); deconfNos = {}; }).then(render); }
+async function deconfNumber(date){ const ref = DECONF_NOS();
+  const n = await db.runTransaction(async tx => { const d = await tx.get(ref), x = d.exists ? d.data() : {}, dates = x.dates || {};
+    if (dates[date]) return dates[date];
+    const no = (x.last || 0) + 1; tx.set(ref, {dates: {...dates, [date]: no}, last: no}); return no; });
+  if (deconfNos && deconfNos !== 'wait') deconfNos[date] = n; return n; }
+const MON3 = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const deconfName = (date, no) => { const [y, m, d] = date.split('-'); return 'Deconfliction Request for UNSMS EFMS for ' + Number(d) + ' ' + MON3[Number(m) - 1] + ' ' + y + ' - Req ' + no; }; // deconfMeta: undefined not checked yet, 'wait' checking, null no form yet, else {name, parts, at}
 function deconfCheck(){ deconfMeta = 'wait';
   DECONF_DOC().get().then(d => { const m = d.exists ? d.data() : null; deconfMeta = m && m.parts ? m : null; }).catch(e => { console.warn(e); deconfMeta = null; }).then(render); }
 const deconfLeg = T => { const sv = daySnapshot(T); return {plates: (sv.vehicles || []).filter(v => v.count).map(v => v.plate), staff: sv.staff.length}; };
 function deconfRow(){ if (deconfMeta === undefined) { deconfCheck(); return ''; } if (deconfMeta === 'wait') return '';
   if (!deconfMeta) return `<div class="iscr"><b>Deconfliction</b><span class="small muted" style="flex:1;min-width:180px">Load your ANNEX C (EFMS) Excel form once. It is then filled with the vehicles, plates and number of staff of every convoy.</span><label class="btn sm primary">Load deconfliction form<input type="file" id="deconfFile" accept=".xlsx" hidden></label></div>`;
+  deconfNosLoad(); const no = deconfNos && deconfNos !== 'wait' && deconfNos[S.cvDate];
   const a = deconfLeg('TO'), b = deconfLeg('FROM'), n = x => x.plates.length + (x.plates.length === 1 ? ' vehicle, ' : ' vehicles, ') + x.staff + ' staff';
-  return `<div class="iscr"><b>Deconfliction · ${fmtD(S.cvDate)}</b><span class="small muted" style="flex:1;min-width:180px">To Naqoura: ${n(a)} · From Naqoura: ${n(b)}</span>
+  return `<div class="iscr"><b>Deconfliction · ${fmtD(S.cvDate)}${no ? ' · Req ' + no : ''}</b><span class="small muted" style="flex:1;min-width:180px">To Naqoura: ${n(a)} · From Naqoura: ${n(b)}</span>
     <button class="btn sm" data-act="deconf" data-v="xlsx">Deconfliction Excel</button><button class="btn sm" data-act="deconf" data-v="pdf">Deconfliction PDF</button>
     <label class="btn sm ghost" title="Load a new version of the form">Replace form<input type="file" id="deconfFile" accept=".xlsx" hidden></label></div>`; }
 const b64Bytes = b64 => { const bin = atob(b64), bytes = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i); return bytes; };
@@ -1682,10 +1693,10 @@ async function deconfPicture(bytes, ext){ const url = URL.createObjectURL(new Bl
 async function deconfOut(kind){ if (S.cvBusy || !deconfMeta || deconfMeta === 'wait') return; S.cvBusy = true; toast('Preparing the deconfliction…');
   try { await deconfLibs(); const zip = await JSZip.loadAsync(await deconfBytes());
     const d = {date: S.cvDate, submitted: new Date(), to: deconfLeg('TO'), from: deconfLeg('FROM')};
-    await DECONF.fill(zip, d); const name = 'Deconfliction ' + S.cvDate.split('-').reverse().join('-');
+    await DECONF.fill(zip, d); const name = deconfName(S.cvDate, await deconfNumber(S.cvDate));
     if (kind === 'xlsx') saveBlob(await zip.generateAsync({type: 'blob', compression: 'DEFLATE', mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}), name + '.xlsx');
     else saveBlob((await DECONF.pdf(jspdf.jsPDF, zip, d, {picture: deconfPicture})).output('blob'), name + '.pdf');
-    toast('Downloaded ' + name + '.' + kind); }
+    toast('Downloaded ' + name + '.' + kind); render(); }
   catch (e) { console.warn(e); toast('Could not create the deconfliction. ' + (e && e.message || '')); }
   finally { S.cvBusy = false; } }
 let deconfLib = null;
