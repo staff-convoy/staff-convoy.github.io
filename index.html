@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="v50">
+<meta name="app-version" content="v51">
 <meta name="theme-color" content="#0B1F3F">
 <title>Critical Staff</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
@@ -1700,7 +1700,7 @@ async function deconfOut(kind){ if (S.cvBusy || !deconfMeta || deconfMeta === 'w
   catch (e) { console.warn(e); toast('Could not create the deconfliction. ' + (e && e.message || '')); }
   finally { S.cvBusy = false; } }
 let deconfLib = null;
-function deconfLibs(){ return deconfLib || (deconfLib = cvLoadLibs().then(() => ['convoy/jszip.min.js', 'convoy/deconf.js?v=49'].reduce((p, src) => p.then(() => new Promise((ok, no) => {
+function deconfLibs(){ return deconfLib || (deconfLib = cvLoadLibs().then(() => ['convoy/jszip.min.js', 'convoy/deconf.js?v=51'].reduce((p, src) => p.then(() => new Promise((ok, no) => {
   const sc = document.createElement('script'); sc.src = src; sc.onload = ok; sc.onerror = () => no(new Error('The Excel tools did not load.')); document.head.appendChild(sc); })), Promise.resolve())).catch(e => { deconfLib = null; throw e; })); }
 
 let cvLibs = null;
