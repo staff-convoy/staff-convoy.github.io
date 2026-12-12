@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="v48">
+<meta name="app-version" content="v49">
 <meta name="theme-color" content="#0B1F3F">
 <title>Critical Staff</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
@@ -1443,7 +1443,8 @@ function cvOwnerView(){
     <div class="card stack" style="gap:8px"><p class="panelh">Documents · ${esc(TRIP[T].name)}</p>
       ${on ? `${(ch => ch.length ? `<div class="regbox small stack" style="gap:4px;padding:10px"><b>Check before sending</b>${ch.map(x => `<span>⚠ ${esc(x)}</span>`).join('')}</div>` : '<div class="small st ok">✓ All checks passed</div>')(ed ? cvChecks(T) : [])}
         <div class="docs"><button class="btn sm" data-act="cvPdf" data-v="view">View PDF</button><button class="btn sm" data-act="cvPdf" data-v="pdf">Download PDF</button><button class="btn sm" data-act="cvPdf" data-v="docx">Word</button><button class="btn sm" data-act="cvWhats">Copy list for WhatsApp</button></div>
-        ${iscrRow(T)}` : '<div class="small muted">Tick staff for this trip first.</div>'}</div></aside>`;
+        ${iscrRow(T)}` : '<div class="small muted">Tick staff for this trip first.</div>'}
+      ${S.owner && hasList(S.cvDate) ? deconfRow() : ''}</div></aside>`;
   const main = `<section class="cvmain stack">
     <div class="card stack" style="gap:10px;border-color:var(--accent)">
       <div class="row"><h2 style="margin:0">${DAYS[dt.getDay()]} ${fmtD(S.cvDate)}</h2><span class="spacer"></span><span style="font-family:var(--f-mono)"><b>${on}</b> of ${list.length} staff</span></div>
@@ -1478,6 +1479,7 @@ function convoyView(){
     ${ed ? `<div class="stack" style="gap:6px"><h3 style="margin:0">Vehicles on this trip</h3>${cvCarsRow()}</div>` : pastView(T)}
     <div class="row">${convoyNo(S.cvDate) ? `<b class="cvconv">Convoy No. ${convoyNo(S.cvDate)}</b>` : ''}<span style="font-family:var(--f-mono)"><b>${on}</b>${S.viewer ? '' : ' of ' + list.length} staff</span><span class="spacer"></span>${on ? `<button class="btn sm" data-act="cvPdf" data-v="view">View PDF</button><button class="btn sm" data-act="cvPdf" data-v="pdf">Download PDF</button><button class="btn sm" data-act="cvPdf" data-v="docx">Word</button>` : ''}</div>
     ${S.owner && on ? iscrRow(T) : ''}
+    ${S.owner && hasList(S.cvDate) ? deconfRow() : ''}
   </div>
   ${ed ? `<div class="row"><input class="inp" id="cvQ" placeholder="Search name, ID or number" value="${esc(S.cvQuery)}" style="flex:1;min-width:180px">
     <div class="seg"><button data-act="cvShow" data-v="all" aria-pressed="${!S.cvOnly}">All</button><button data-act="cvShow" data-v="on" aria-pressed="${S.cvOnly}">On this trip</button></div></div>
@@ -1643,6 +1645,53 @@ let iscrLib = null;
 function iscrLibs(){ return iscrLib || (iscrLib = ['convoy/exceljs.min.js', 'convoy/iscr.js'].reduce((p, src) => p.then(() => new Promise((ok, no) => {
   const sc = document.createElement('script'); sc.src = src; sc.onload = ok; sc.onerror = () => { iscrLib = null; no(new Error('The Excel tools did not load.')); }; document.head.appendChild(sc); })), Promise.resolve())); }
 
+/* --- Deconfliction (ANNEX C, EFMS movement request): the supervisor's own Excel form, filled for both trips of a date
+   with the number of vehicles, their plates and the number of staff only. The form is kept in the supervisor's private
+   documents (it has the route map and the authorities' names), in parts because it is bigger than one document can hold. --- */
+const DECONF_DOC = n => db.collection('private').doc('deconf_form' + (n ? '_' + n : ''));
+const DECONF_PART = 800000;
+let deconfMeta, deconfB64 = ''; // deconfMeta: undefined not checked yet, 'wait' checking, null no form yet, else {name, parts, at}
+function deconfCheck(){ deconfMeta = 'wait';
+  DECONF_DOC().get().then(d => { const m = d.exists ? d.data() : null; deconfMeta = m && m.parts ? m : null; }).catch(e => { console.warn(e); deconfMeta = null; }).then(render); }
+const deconfLeg = T => { const sv = daySnapshot(T); return {plates: (sv.vehicles || []).filter(v => v.count).map(v => v.plate), staff: sv.staff.length}; };
+function deconfRow(){ if (deconfMeta === undefined) { deconfCheck(); return ''; } if (deconfMeta === 'wait') return '';
+  if (!deconfMeta) return `<div class="iscr"><b>Deconfliction</b><span class="small muted" style="flex:1;min-width:180px">Load your ANNEX C (EFMS) Excel form once. It is then filled with the vehicles, plates and number of staff of every convoy.</span><label class="btn sm primary">Load deconfliction form<input type="file" id="deconfFile" accept=".xlsx" hidden></label></div>`;
+  const a = deconfLeg('TO'), b = deconfLeg('FROM'), n = x => x.plates.length + (x.plates.length === 1 ? ' vehicle, ' : ' vehicles, ') + x.staff + ' staff';
+  return `<div class="iscr"><b>Deconfliction · ${fmtD(S.cvDate)}</b><span class="small muted" style="flex:1;min-width:180px">To Naqoura: ${n(a)} · From Naqoura: ${n(b)}</span>
+    <button class="btn sm" data-act="deconf" data-v="xlsx">Deconfliction Excel</button><button class="btn sm" data-act="deconf" data-v="pdf">Deconfliction PDF</button>
+    <label class="btn sm ghost" title="Load a new version of the form">Replace form<input type="file" id="deconfFile" accept=".xlsx" hidden></label></div>`; }
+const b64Bytes = b64 => { const bin = atob(b64), bytes = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i); return bytes; };
+async function deconfLoad(file){ if (!/\.xlsx$/i.test(file.name) || file.size > 4000000) { toast('Choose the deconfliction Excel file (.xlsx)'); return; }
+  try { await deconfLibs(); const zip = await JSZip.loadAsync(await file.arrayBuffer()), wbx = zip.file('xl/workbook.xml');
+    if (!wbx || !/name="EFMS/i.test(await wbx.async('string'))) { toast('This is not the ANNEX C form: it has no EFMS sheet.'); return; }
+    const b64 = await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = no; r.readAsDataURL(file); });
+    const parts = Math.ceil(b64.length / DECONF_PART); toast('Saving the deconfliction form…');
+    for (let i = 1; i <= parts; i++) await DECONF_DOC(i).set({b64: b64.slice((i - 1) * DECONF_PART, i * DECONF_PART)});
+    const meta = {name: file.name, parts, at: Date.now()}; await DECONF_DOC().set(meta);
+    deconfMeta = meta; deconfB64 = b64; toast('Deconfliction form saved. It is filled for every convoy now.'); render(); }
+  catch (e) { failed(e); } }
+async function deconfBytes(){ if (!deconfB64) { let b = '';
+    for (let i = 1; i <= deconfMeta.parts; i++) { const p = await DECONF_DOC(i).get(); if (!p.exists) throw new Error('The saved form is incomplete. Load it again.'); b += p.data().b64 || ''; }
+    deconfB64 = b; }
+  return b64Bytes(deconfB64); }
+// the big route map goes into the PDF as a smaller JPEG
+async function deconfPicture(bytes, ext){ const url = URL.createObjectURL(new Blob([bytes], {type: ext === 'PNG' ? 'image/png' : 'image/jpeg'}));
+  try { const im = await loadImg(url), c = document.createElement('canvas'), k = Math.min(1, 1600 / im.naturalWidth); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+    const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height); return {data: c.toDataURL('image/jpeg', .85), ext: 'JPEG'}; }
+  catch (e) { return {data: bytes, ext}; } finally { URL.revokeObjectURL(url); } }
+async function deconfOut(kind){ if (S.cvBusy || !deconfMeta || deconfMeta === 'wait') return; S.cvBusy = true; toast('Preparing the deconfliction…');
+  try { await deconfLibs(); const zip = await JSZip.loadAsync(await deconfBytes());
+    const d = {date: S.cvDate, submitted: new Date(), to: deconfLeg('TO'), from: deconfLeg('FROM')};
+    await DECONF.fill(zip, d); const name = 'Deconfliction ' + S.cvDate.split('-').reverse().join('-');
+    if (kind === 'xlsx') saveBlob(await zip.generateAsync({type: 'blob', compression: 'DEFLATE', mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}), name + '.xlsx');
+    else saveBlob((await DECONF.pdf(jspdf.jsPDF, zip, d, {picture: deconfPicture})).output('blob'), name + '.pdf');
+    toast('Downloaded ' + name + '.' + kind); }
+  catch (e) { console.warn(e); toast('Could not create the deconfliction. ' + (e && e.message || '')); }
+  finally { S.cvBusy = false; } }
+let deconfLib = null;
+function deconfLibs(){ return deconfLib || (deconfLib = cvLoadLibs().then(() => ['convoy/jszip.min.js', 'convoy/deconf.js?v=49'].reduce((p, src) => p.then(() => new Promise((ok, no) => {
+  const sc = document.createElement('script'); sc.src = src; sc.onload = ok; sc.onerror = () => no(new Error('The Excel tools did not load.')); document.head.appendChild(sc); })), Promise.resolve())).catch(e => { deconfLib = null; throw e; })); }
+
 let cvLibs = null;
 function cvLoadLibs(){ return cvLibs || (cvLibs = ['convoy/docx.umd.js', 'convoy/jspdf.umd.min.js', 'convoy/gen.js?v=47.20'].reduce((p, src) => p.then(() => new Promise((ok, no) => {
   const sc = document.createElement('script'); sc.src = src; sc.onload = ok; sc.onerror = () => { cvLibs = null; no(new Error('The Word/PDF tools did not load. Check that the convoy folder was uploaded with the site.')); }; document.head.appendChild(sc); })), Promise.resolve())); }
@@ -1746,6 +1795,7 @@ document.addEventListener('click', e => {
   if (a === 'cvLoginSheet') openSheet(cvLoginSheet(), null, 'logins');
   if (a === 'cvLogins') cvLoginsSync(true);
   if (a === 'iscr') iscrOut(t.dataset.v);
+  if (a === 'deconf') deconfOut(t.dataset.v);
   if (a === 'cvEmails') { const sv = daySnapshot(cvT()), all = sv.staff.map(x => S.cvStaff.find(s => s.key === x.key) || x);
     const mails = all.map(s => s.email).filter(Boolean), miss = all.filter(s => !s.email).map(s => s.name);
     if (!mails.length) toast('Nobody on this trip has an email yet. Add it with Edit on their card.', true);
@@ -1819,6 +1869,7 @@ document.addEventListener('change', e => {
   if (t.id === 'mlDate') { S.mlDate = t.value; render(); return; }
   if (t.id === 'cvEscort') { const date = S.cvDate; if (t.value === '__new') cvNewEscort().then(n => n ? cvSetEscort(date, n) : render()); else cvSetEscort(date, t.value); return; }
   if (t.id === 'iscrFile') { const f = t.files && t.files[0]; t.value = ''; if (f) iscrLoad(f); return; }
+  if (t.id === 'deconfFile') { const f = t.files && t.files[0]; t.value = ''; if (f) deconfLoad(f); return; }
   if (t.id === 'iscrLeader') { tripSet(cvT(), {leader: t.value}); return; }
   if (t.id === 'cvImport') { const f = t.files && t.files[0]; t.value = ''; if (f) cvImport(f); return; }
   if (t.id === 'cvFile') { const f = t.files && t.files[0]; t.value = ''; if (f) cvNormalise(f).then(d => { cvPending = d; $('#cvPrev').innerHTML = `<img alt="" src="${d}">`; $('#cvFormMsg').textContent = ''; })
