@@ -1659,6 +1659,14 @@ async function deconfNumber(date){ const ref = DECONF_NOS();
     if (dates[date]) return dates[date];
     const no = (x.last || 0) + 1; tx.set(ref, {dates: {...dates, [date]: no}, last: no}); return no; });
   if (deconfNos && deconfNos !== 'wait') deconfNos[date] = n; return n; }
+// the supervisor can set a convoy's number by hand (for example when an earlier request was made outside the site); later convoys count on from the highest
+async function deconfSetNumber(date){ deconfNosLoad(); const cur = deconfNos && deconfNos !== 'wait' && deconfNos[date];
+  const v = prompt('EFMS LOG HQ number for the convoy of ' + fmtD(date) + ':', cur || ''); if (v === null) return;
+  const no = parseInt(v, 10); if (!(no > 0 && no < 1000)) { toast('Type a number, for example 2'); return; }
+  try { await db.runTransaction(async tx => { const ref = DECONF_NOS(), d = await tx.get(ref), x = d.exists ? d.data() : {}, dates = {...(x.dates || {}), [date]: no};
+      tx.set(ref, {dates, last: Math.max(no, ...Object.values(dates))}); });
+    if (deconfNos && deconfNos !== 'wait') deconfNos[date] = no; toast('This convoy is now EFMS LOG HQ ' + String(no).padStart(2, '0')); render(); }
+  catch (e) { failed(e); } }
 const MON3 = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const deconfName = (date, no) => { const [y, m, d] = date.split('-'); return 'Deconfliction Request for UNSMS EFMS for ' + Number(d) + ' ' + MON3[Number(m) - 1] + ' ' + y + ' - ' + 'EFMS LOG HQ ' + String(no).padStart(2, '0'); }; // deconfMeta: undefined not checked yet, 'wait' checking, null no form yet, else {name, parts, at}
 function deconfCheck(){ deconfMeta = 'wait';
@@ -1669,7 +1677,7 @@ function deconfRow(){ if (deconfMeta === undefined) { deconfCheck(); return ''; 
   deconfNosLoad(); const no = deconfNos && deconfNos !== 'wait' && deconfNos[S.cvDate];
   const a = deconfLeg('TO'), b = deconfLeg('FROM'), n = x => x.plates.length + (x.plates.length === 1 ? ' vehicle, ' : ' vehicles, ') + x.staff + ' staff';
   return `<div class="iscr"><b>Deconfliction · ${fmtD(S.cvDate)}${no ? ' · EFMS LOG HQ ' + String(no).padStart(2, '0') : ''}</b><span class="small muted" style="flex:1;min-width:180px">To Naqoura: ${n(a)} · From Naqoura: ${n(b)}</span>
-    <button class="btn sm" data-act="deconf" data-v="xlsx">Deconfliction Excel</button><button class="btn sm" data-act="deconf" data-v="pdf">Deconfliction PDF</button>
+    <button class="btn sm" data-act="deconf" data-v="xlsx">Deconfliction Excel</button><button class="btn sm" data-act="deconf" data-v="pdf">Deconfliction PDF</button><button class="btn sm ghost" data-act="deconfNo">Set number</button>
     <label class="btn sm ghost" title="Load a new version of the form">Replace form<input type="file" id="deconfFile" accept=".xlsx" hidden></label></div>`; }
 const b64Bytes = b64 => { const bin = atob(b64), bytes = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i); return bytes; };
 async function deconfLoad(file){ if (!/\.xlsx$/i.test(file.name) || file.size > 4000000) { toast('Choose the deconfliction Excel file (.xlsx)'); return; }
@@ -1807,6 +1815,7 @@ document.addEventListener('click', e => {
   if (a === 'cvLogins') cvLoginsSync(true);
   if (a === 'iscr') iscrOut(t.dataset.v);
   if (a === 'deconf') deconfOut(t.dataset.v);
+  if (a === 'deconfNo') deconfSetNumber(S.cvDate);
   if (a === 'cvEmails') { const sv = daySnapshot(cvT()), all = sv.staff.map(x => S.cvStaff.find(s => s.key === x.key) || x);
     const mails = all.map(s => s.email).filter(Boolean), miss = all.filter(s => !s.email).map(s => s.name);
     if (!mails.length) toast('Nobody on this trip has an email yet. Add it with Edit on their card.', true);
