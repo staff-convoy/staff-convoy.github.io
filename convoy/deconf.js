@@ -55,6 +55,8 @@
     zip.file("xl/styles.xml", xml); return xfs.length;
   }
 
+  // request number: EFMS LOG HQ 01, 02, 03 ... (one per convoy)
+  var reqId = function (n) { return "EFMS LOG HQ " + String(n || 1).padStart(2, "0"); };
   var plateText = function (t) { return t.plates.length ? t.plates.join("\n") : "-"; };
 
   // d: {date: 'YYYY-MM-DD', submitted: Date, to: {plates: [..], staff: n}, from: {plates: [..], staff: n}}
@@ -65,7 +67,7 @@
     if (main) {
       var x = await zip.file(main).async("string"), wrap = await wrapStyle(zip, (x.match(/<c r="C19" s="(\d+)"/) || [])[1] || 0);
       x = setCell(x, "B2", "for " + longDate(d.date));
-      x = setCell(x, "C4", "EFMS LOG HQ 01");
+      x = setCell(x, "C4", reqId(d.reqNo));
       x = setCell(x, "C5", " " + dtg(d.submitted || new Date()));
       x = setCell(x, "C19", "UNP 5-20 - NAQ: " + nTo);
       x = setCell(x, "D19", "NAQ - UNP 5-20: " + nFrom);
@@ -79,6 +81,7 @@
     }
     if (log) {
       var y = await zip.file(log).async("string");
+      y = setCell(y, "A2", reqId(d.reqNo));
       y = setCell(y, "N2", "UNP 5-20-NAQ " + to.staff + "\nNAQ-UNP 5-20 " + from.staff);
       y = setCell(y, "P2", "UNP 5-20-NAQ " + nTo + "\nNAQ-UNP 5-20 " + nFrom);
       y = setCell(y, "Q2", "UN Marked Vehicles\nUNP 5-20-NAQ: " + (to.plates.join(", ") || "-") + "\nNAQ-UNP 5-20: " + (from.plates.join(", ") || "-"));
@@ -180,6 +183,6 @@
     return doc;
   }
 
-  var api = {fill: fill, pdf: pdf, longDate: longDate};
+  var api = {fill: fill, pdf: pdf, longDate: longDate, reqId: reqId};
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.DECONF = api;
 })(typeof window !== "undefined" ? window : this);
